@@ -38,9 +38,11 @@ Use the same gesture with **B1** to map CV1.
 Once mapped, that knob becomes the **CV attenuverter**. Noon is zero depth.
 Clockwise is positive, and counterclockwise inverts the CV.
 
-With the default CV1 mapping, pitch tracks at a nominal 1 V per octave
-from 0 V to 5 V. Use P1 to tune the reference note at 0 V. Carciofo reads
-negative CV as 0 V.
+With the default CV1 mapping, pitch tracks at a nominal 1 V per octave.
+Use P1 to tune the reference note at 0 V. The fundamental frequency stops
+rising at 1,760 Hz.
+
+CV1 accepts voltages from 0 V to 5 V. Carciofo reads negative CV as 0 V.
 
 ### Special CV Destinations
 
