@@ -6,6 +6,7 @@
 // runtime. STK Wood ratios/gains retain notices/STK-LICENSE; see NOTICES.md.
 namespace knock {
 constexpr int kRate = 48000, kBlock = 16, kModes = 12, kExcitation = 288;
+constexpr float kUpperModeTaperHz = 6000.f, kUpperModeLimitHz = 9600.f;
 constexpr float kPi = 3.14159265358979323846f;
 struct Parameters { float pitch, softness, strength, hollow, warmth, decay; };
 enum class Body : int { Original = 0, Wood1 = 1, Wood2 = 2, FreeBar = 3, String = 4, Skin = 5 };
@@ -96,7 +97,10 @@ inline void ResolveModes(const Parameters& p, const ModelConfig& model, ModalInf
     for(int i=0;i<kModes;++i) {
         if(i>=count) { out[i]={0,0,0}; continue; }
         const float ratio=ratios[i], hz=p.pitch*ratio;
-        const float taper=hz<=6000?1:hz>=9600?0:(.5f+.5f*std::cos(kPi*(hz-6000)/3600));
+        // Keep the fundamental across the pitch CV range. Taper upper modes
+        // separately so their existing roll-off stays the same.
+        const float taper=i==0 || hz<=kUpperModeTaperHz?1:hz>=kUpperModeLimitHz?0:
+            (.5f+.5f*std::cos(kPi*(hz-kUpperModeTaperHz)/(kUpperModeLimitHz-kUpperModeTaperHz)));
         const float impact=1+.75f*force*(1-1/ratio);
         float gain=weights[i]/sum*taper*impact;
         if(model.position_enabled) {

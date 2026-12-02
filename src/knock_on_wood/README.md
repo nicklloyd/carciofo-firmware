@@ -32,8 +32,11 @@ flashes confirm the assignment.
 
 To free up CV1 for mapping too, hold **B1 at power-up** to enter **Audio
 Trigger Mode**. Use **Audio 1** for triggers instead of CV. Both CV inputs
-are now mappable. CV1 defaults to Pitch, relative to P1. CV2 still defaults
-to Decay. Use the same gesture with **B1** to map CV1.
+are now mappable. CV1 defaults to Pitch. CV2 still defaults to Decay.
+Use the same gesture with **B1** to map CV1.
+
+CV1 tracks pitch at a nominal 1 V/oct from 0 to 5 V. Use P1 to tune the
+reference note at 0 V. Carciofo reads negative CV as 0 V.
 
 Once mapped, that knob becomes the **CV attenuverter**. Noon is zero depth.
 Clockwise is positive, and counterclockwise inverts the CV.
